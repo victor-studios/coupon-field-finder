@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Outfitters - Cart</title>
+  <meta name="expect-input" content="#promo">
+  <meta name="expect-apply" content="#promo-apply">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="125">
+</head>
+<body>
+  <main class="cart">
+    <h1>Your cart</h1>
+    <ul class="lines">
+      <li><span class="item">Trail jacket</span> <span class="price">$95.00</span></li>
+      <li><span class="item">Wool socks (2)</span> <span class="price">$25.00</span></li>
+    </ul>
+    <form id="promo-form" action="#" method="post">
+      <label for="promo">Promo code</label>
+      <input id="promo" name="promoCode" type="text" autocomplete="off">
+      <button id="promo-apply" type="submit">Apply</button>
+    </form>
+    <dl class="summary">
+      <div class="row"><dt>Subtotal</dt><dd>$120.00</dd></div>
+      <div class="row"><dt>Shipping</dt><dd>$5.00</dd></div>
+      <div class="row total"><dt>Total</dt><dd id="total">$125.00</dd></div>
+    </dl>
+    <a href="/checkout" class="button">Checkout</a>
+  </main>
+</body>
+</html>

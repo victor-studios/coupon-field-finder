@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Gadgets - Cart</title>
+  <meta name="expect-input" content="#f1">
+  <meta name="expect-apply" content="#go">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="1049">
+</head>
+<body>
+  <div class="app">
+    <div class="c-cart">
+      <div class="c-cart__line">Noise-cancelling headphones <span>$999.00</span></div>
+      <div class="c-field">
+        <input id="f1" type="text" aria-label="Promo code" class="c-field__input">
+        <div id="go" role="button" tabindex="0" class="c-btn">Apply</div>
+      </div>
+      <div class="c-cart__totals">
+        <div><span>Subtotal</span><span>$999.00</span></div>
+        <div><span>Estimated tax</span><span>$50.00</span></div>
+        <div><span>Estimated total</span><span>$1,049.00</span></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Books - Basket</title>
+  <meta name="expect-input" content="none">
+  <meta name="expect-apply" content="none">
+  <meta name="expect-toggle" content="#reveal">
+  <meta name="expect-total" content="31.98">
+</head>
+<body>
+  <div class="basket">
+    <h2>Basket</h2>
+    <p>Paperback x 2 <b>£27.98</b></p>
+    <details id="voucher">
+      <summary id="reveal">Add a voucher code</summary>
+      <div>
+        <label>Voucher code <input type="text" name="voucher"></label>
+        <button type="button">Redeem</button>
+      </div>
+    </details>
+    <table>
+      <tr><td>Subtotal</td><td>£27.98</td></tr>
+      <tr><td>Delivery</td><td>£4.00</td></tr>
+      <tr><td>Total to pay</td><td>£31.98</td></tr>
+    </table>
+  </div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Hardware - Order summary</title>
+  <meta name="expect-input" content="#dc">
+  <meta name="expect-apply" content="#dc-btn">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="212.4">
+</head>
+<body>
+  <table class="order-summary">
+    <thead><tr><th>Item</th><th>Qty</th><th>Price</th></tr></thead>
+    <tbody>
+      <tr><td>Cordless drill</td><td>1</td><td>$189.00</td></tr>
+      <tr><td>Drill bits, set of 12</td><td>1</td><td>$30.00</td></tr>
+    </tbody>
+    <tfoot>
+      <tr><th colspan="2">Subtotal</th><td>$219.00</td></tr>
+      <tr><th colspan="2">Member discount</th><td>-$21.90</td></tr>
+      <tr><th colspan="2">Tax</th><td>$15.30</td></tr>
+      <tr><th colspan="2">Total</th><td>$212.40</td></tr>
+      <tr><th colspan="2">Total savings</th><td>$21.90</td></tr>
+      <tr><th colspan="2">Total items</th><td>2</td></tr>
+    </tfoot>
+  </table>
+  <div class="discount-code">
+    <input id="dc" name="discount_code" type="text" placeholder="Discount code">
+    <button id="dc-btn" type="button">Apply</button>
+  </div>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <title>Eksempelbutik - Kurv</title>
+  <meta name="expect-input" content="#rabat">
+  <meta name="expect-apply" content="#anvend">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="499">
+</head>
+<body>
+  <div class="kurv">
+    <div class="rabat">
+      <label for="rabat">Rabatkode</label>
+      <input id="rabat" name="rabatkode" type="text">
+      <button id="anvend" type="button">Anvend</button>
+    </div>
+    <div class="opsummering">
+      <p><span>Subtotal</span> <span>460,00 kr.</span></p>
+      <p><span>Levering</span> <span>39,00 kr.</span></p>
+      <p><span>I alt</span> <span>499,00 kr.</span></p>
+    </div>
+    <button type="submit">Gennemfør køb</button>
+  </div>
+</body>
+</html>

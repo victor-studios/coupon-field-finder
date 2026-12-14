@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Outfitters - Sign in</title>
+  <meta name="expect-input" content="none">
+  <meta name="expect-apply" content="none">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="none">
+</head>
+<body>
+  <header>
+    <form role="search"><input type="search" name="q" placeholder="Search"><button>Go</button></form>
+    <nav><a href="/promo-codes">Promo codes</a> <a href="/sale">Discounts</a></nav>
+  </header>
+  <main>
+    <form id="login">
+      <label for="user">Email</label> <input id="user" name="email" type="text">
+      <label for="pw">Password</label> <input id="pw" name="password" type="password">
+      <button type="submit">Sign in</button>
+    </form>
+    <form id="newsletter">
+      <p>Subscribe and get a discount on your first order. Our newsletter sometimes includes a promo code.</p>
+      <input name="newsletter_email" type="text" placeholder="Email address for discount news">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p>We sold a total of many jackets last year.</p>
+  </main>
+</body>
+</html>

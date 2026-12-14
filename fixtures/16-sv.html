@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <title>Exempelbutiken - Varukorg</title>
+  <meta name="expect-input" content="#rabatt">
+  <meta name="expect-apply" content="#anvand">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="1299">
+</head>
+<body>
+  <div class="varukorg">
+    <div class="rabatt">
+      <label for="rabatt">Rabattkod</label>
+      <input id="rabatt" name="rabattkod" type="text">
+      <button id="anvand" type="button">Använd</button>
+    </div>
+    <div class="summering">
+      <p><span>Delsumma</span> <span>1&nbsp;250 kr</span></p>
+      <p><span>Frakt</span> <span>49 kr</span></p>
+      <p><span>Totalt</span> <span>1&nbsp;299 kr</span></p>
+    </div>
+    <button type="submit">Slutför köp</button>
+  </div>
+</body>
+</html>

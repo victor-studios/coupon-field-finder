@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Tienda Ejemplo - Cesta</title>
+  <meta name="expect-input" content="#cupon">
+  <meta name="expect-apply" content="#aplicar">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="59.9">
+</head>
+<body>
+  <div class="cesta">
+    <div class="envio">
+      <input name="nombre" type="text" placeholder="Nombre">
+      <input name="cp" type="text" placeholder="Código postal">
+    </div>
+    <div class="cupon">
+      <input id="cupon" name="cupon" type="text" placeholder="Cupón de descuento">
+      <button id="aplicar" type="button">Aplicar</button>
+    </div>
+    <div class="resumen">
+      <p>Subtotal: 54,95 €</p>
+      <p>Envío: 4,95 €</p>
+      <p>Total a pagar: 59,90 €</p>
+    </div>
+    <button type="submit">Realizar pedido</button>
+  </div>
+</body>
+</html>

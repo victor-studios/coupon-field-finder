@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Outfitters - Checkout</title>
+  <meta name="expect-input" content="none">
+  <meta name="expect-apply" content="none">
+  <meta name="expect-toggle" content="#show-promo">
+  <meta name="expect-total" content="64.5">
+</head>
+<body>
+  <div id="checkout">
+    <section class="contact">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email">
+    </section>
+    <section class="discounts">
+      <button id="show-promo" type="button" aria-expanded="false" aria-controls="promo-box">Have a promo code?</button>
+      <div id="promo-box" hidden>
+        <input name="discount" type="text" placeholder="Discount code">
+        <button type="button">Apply</button>
+      </div>
+    </section>
+    <aside>
+      <p>Items <span>$59.50</span></p>
+      <p>Delivery <span>$5.00</span></p>
+      <p class="order-total"><strong>Order total</strong> <span>$64.50</span></p>
+    </aside>
+  </div>
+</body>
+</html>

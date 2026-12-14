@@ -1,0 +1,55 @@
+{
+  "name": "@victor-studios/coupon-field-finder",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Find the coupon box, the Apply button and the order total on a checkout page without per-store selectors, in many languages.",
+  "license": "MIT",
+  "author": "Victor Studios (https://github.com/victor-studios)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/victor-studios/coupon-field-finder.git"
+  },
+  "bugs": {
+    "url": "https://github.com/victor-studios/coupon-field-finder/issues"
+  },
+  "homepage": "https://github.com/victor-studios/coupon-field-finder#readme",
+  "keywords": [
+    "coupon",
+    "promo-code",
+    "checkout",
+    "browser-extension",
+    "dom",
+    "heuristics",
+    "i18n"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "@types/node": "^22.0.0",
+    "happy-dom": "^20.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}

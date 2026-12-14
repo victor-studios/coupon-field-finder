@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <title>Sklep Przykładowy - Koszyk</title>
+  <meta name="expect-input" content="#kod">
+  <meta name="expect-apply" content="#zastosuj">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="249.99">
+</head>
+<body>
+  <div class="koszyk">
+    <div class="rabat">
+      <label for="kod">Kod rabatowy</label>
+      <input id="kod" name="kod_rabatowy" type="text">
+      <button id="zastosuj" type="button">Zastosuj</button>
+    </div>
+    <div class="podsumowanie">
+      <p><span>Wartość produktów</span> <span>239,99 zł</span></p>
+      <p><span>Dostawa</span> <span>10,00 zł</span></p>
+      <p><span>Razem</span> <span>249,99 zł</span></p>
+    </div>
+    <button type="submit">Zamawiam i płacę</button>
+  </div>
+</body>
+</html>
