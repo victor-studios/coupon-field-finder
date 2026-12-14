@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Beispiel Laden - Warenkorb</title>
+  <meta name="expect-input" content="#gutschein">
+  <meta name="expect-apply" content="#einloesen">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="1234.56">
+</head>
+<body>
+  <div class="warenkorb">
+    <h1>Warenkorb</h1>
+    <div class="adresse">
+      <input name="plz" type="text" placeholder="PLZ">
+      <input name="stadt" type="text" placeholder="Stadt">
+    </div>
+    <div class="gutschein">
+      <label for="gutschein">Gutscheincode</label>
+      <input id="gutschein" name="gutscheincode" type="text">
+      <button id="einloesen" type="button">Einlösen</button>
+    </div>
+    <div class="summen">
+      <div><span>Zwischensumme</span><span>1.229,57 €</span></div>
+      <div><span>Versand</span><span>4,99 €</span></div>
+      <div><span>Gesamtsumme</span><span>1.234,56 €</span></div>
+      <small>inkl. MwSt.</small>
+    </div>
+    <button type="submit">Zahlungspflichtig bestellen</button>
+  </div>
+</body>
+</html>

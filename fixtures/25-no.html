@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <title>Eksempelbutikk - Handlekurv</title>
+  <meta name="expect-input" content="#rabatt">
+  <meta name="expect-apply" content="#bruk">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="1299">
+</head>
+<body>
+  <div class="handlekurv">
+    <div class="rabatt">
+      <label for="rabatt">Rabattkode</label>
+      <input id="rabatt" name="rabattkode" type="text">
+      <button id="bruk" type="button">Bruk</button>
+    </div>
+    <div class="oppsummering">
+      <p><span>Delsum</span> <span>1&nbsp;200,00 kr</span></p>
+      <p><span>Frakt</span> <span>99,00 kr</span></p>
+      <p><span>Totalt</span> <span>1&nbsp;299,00 kr</span></p>
+    </div>
+    <button type="submit">Fullfør kjøp</button>
+  </div>
+</body>
+</html>

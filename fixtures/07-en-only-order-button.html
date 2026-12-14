@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Florist - Quick checkout</title>
+  <meta name="expect-input" content="#coupon">
+  <meta name="expect-apply" content="none">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="58">
+</head>
+<body>
+  <form id="order" action="/order" method="post">
+    <label for="coupon">Coupon code</label>
+    <input id="coupon" name="coupon" type="text">
+    <p>Total <span>$58.00</span></p>
+    <button id="buy" type="submit">Complete purchase</button>
+    <button id="back" type="button">Continue shopping</button>
+    <button id="rm" type="button">Remove</button>
+  </form>
+</body>
+</html>

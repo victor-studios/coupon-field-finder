@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Negozio Esempio - Carrello</title>
+  <meta name="expect-input" content="#sconto">
+  <meta name="expect-apply" content="#applica">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="89.9">
+</head>
+<body>
+  <div class="carrello">
+    <div class="spedizione">
+      <input name="cap" type="text" placeholder="CAP">
+      <input name="citta" type="text" placeholder="Città">
+    </div>
+    <div class="sconto">
+      <label for="sconto">Codice sconto</label>
+      <input id="sconto" name="codice_sconto" type="text">
+      <button id="applica" type="button">Applica</button>
+    </div>
+    <div class="riepilogo">
+      <p><span>Subtotale</span> <span>€ 84,90</span></p>
+      <p><span>Spedizione</span> <span>€ 5,00</span></p>
+      <p><span>Totale</span> <span>€ 89,90</span></p>
+    </div>
+    <button type="submit">Acquista ora</button>
+  </div>
+</body>
+</html>

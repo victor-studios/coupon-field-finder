@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Pantry - Checkout</title>
+  <meta name="expect-input" content="#v">
+  <meta name="expect-apply" content="#redeem">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="42.1">
+</head>
+<body>
+  <header>
+    <form role="search" action="/search">
+      <input type="search" name="q" placeholder="Search coupons, recipes and products">
+      <button type="submit">Go</button>
+    </form>
+  </header>
+  <form id="details" action="#">
+    <input name="email" type="text" placeholder="Email for your discount receipt">
+    <input name="postal" type="text" placeholder="ZIP / postal code">
+    <input name="cardnumber" type="text" placeholder="Card number" autocomplete="cc-number">
+    <input name="cvv" type="text" placeholder="CVV">
+    <input name="phone" type="text" placeholder="Phone">
+    <input name="gift_message" type="text" placeholder="Gift message (no promo text please)">
+    <input name="voucher_holder" type="text" placeholder="Name on voucher">
+  </form>
+  <div class="voucher">
+    <input id="v" type="text" placeholder="Enter voucher">
+    <input id="redeem" type="submit" value="Redeem">
+  </div>
+  <div class="totals">
+    <div>Subtotal: $38.10</div>
+    <div>Shipping: $4.00</div>
+    <div>Total: $42.10</div>
+  </div>
+</body>
+</html>

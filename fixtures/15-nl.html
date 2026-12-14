@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <title>Voorbeeld Winkel - Winkelwagen</title>
+  <meta name="expect-input" content="#korting">
+  <meta name="expect-apply" content="#toepassen">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="49.95">
+</head>
+<body>
+  <div class="winkelwagen">
+    <div class="korting">
+      <label for="korting">Kortingscode</label>
+      <input id="korting" name="kortingscode" type="text">
+      <button id="toepassen" type="button">Toepassen</button>
+    </div>
+    <div class="overzicht">
+      <p><span>Subtotaal</span> <span>€ 45,00</span></p>
+      <p><span>Verzendkosten</span> <span>€ 4,95</span></p>
+      <p><span>Totaal</span> <span>€ 49,95</span></p>
+    </div>
+    <button type="submit">Afrekenen</button>
+  </div>
+</body>
+</html>

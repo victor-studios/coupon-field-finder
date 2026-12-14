@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Outfitters - Cart (variants)</title>
+  <meta name="expect-input" content="#real">
+  <meta name="expect-apply" content="#real-apply">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="20">
+</head>
+<body>
+  <div class="cart">
+    <input id="h1" name="coupon_token" type="hidden" value="x">
+    <div style="display: none"><input id="h2" name="coupon" type="text"><button>Apply</button></div>
+    <div hidden><input id="h3" name="coupon" type="text"><button>Apply</button></div>
+    <input id="h4" name="coupon" type="text" style="visibility: hidden">
+    <input id="h5" name="coupon" type="text" disabled>
+    <input id="h6" name="coupon" type="text" readonly value="WELCOME">
+    <input id="h7" name="coupon" type="checkbox">
+    <div class="live">
+      <input id="real" name="coupon" type="text">
+      <button id="gone" type="button" style="display: none">Apply</button>
+      <button id="off" type="button" disabled>Apply</button>
+      <button id="real-apply" type="button">Apply</button>
+    </div>
+    <p style="display: none">Total $999.00</p>
+    <p>Total $20.00</p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Cycles - Checkout</title>
+  <meta name="expect-input" content="#code">
+  <meta name="expect-apply" content="#use">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="125">
+</head>
+<body>
+  <header>
+    <div class="mini-cart">
+      <span>Cart (1)</span>
+      <span class="mini-cart__total">Total $40.00</span>
+    </div>
+  </header>
+  <main>
+    <section class="promo">
+      <label for="code">Offer code</label>
+      <input id="code" type="text" name="offerCode">
+      <button id="use">Use code</button>
+    </section>
+    <section class="summary">
+      <p>Subtotal <span>$130.00</span></p>
+      <p>Order total <s>$130.00</s> <span>$125.00</span></p>
+    </section>
+  </main>
+</body>
+</html>

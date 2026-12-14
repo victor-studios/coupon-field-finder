@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Florist - Checkout</title>
+  <meta name="expect-input" content="#coupon">
+  <meta name="expect-apply" content="#apply-coupon">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="58">
+</head>
+<body>
+  <form id="order" action="/order" method="post">
+    <button id="place-top" type="submit" class="primary">Place order</button>
+    <fieldset>
+      <legend>Delivery</legend>
+      <input name="address1" type="text" placeholder="Address">
+      <input name="city" type="text" placeholder="City">
+    </fieldset>
+    <fieldset>
+      <legend>Offers</legend>
+      <div class="coupon-row">
+        <label for="coupon">Coupon</label>
+        <input id="coupon" name="coupon" type="text">
+        <button id="apply-coupon" type="button">Apply coupon</button>
+      </div>
+    </fieldset>
+    <p class="grand-total">Total: <span>$58.00</span></p>
+    <button id="place-bottom" type="submit" class="primary">Pay now</button>
+  </form>
+</body>
+</html>

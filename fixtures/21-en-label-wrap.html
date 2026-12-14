@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Example Tea - Bag</title>
+  <meta name="expect-input" content="#wrapped">
+  <meta name="expect-apply" content="#add">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="18.5">
+</head>
+<body>
+  <div class="bag">
+    <div class="product">
+      <span>Green tea, 100 g</span>
+      <button id="atc" type="button">Add to bag</button>
+    </div>
+    <div class="code">
+      <label>Discount code <input id="wrapped" type="text"></label>
+      <button id="add" type="button">Add</button>
+    </div>
+    <div class="sum">
+      <div>Subtotal <b>£15.00</b></div>
+      <div>Postage <b>£3.50</b></div>
+      <div>Total <b>£18.50</b></div>
+    </div>
+    <a href="/checkout" role="button">Go to checkout</a>
+  </div>
+</body>
+</html>

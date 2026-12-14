@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Loja Exemplo - Carrinho</title>
+  <meta name="expect-input" content="#cupom">
+  <meta name="expect-apply" content="#aplicar">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="2500">
+</head>
+<body>
+  <div class="carrinho">
+    <div class="frete">
+      <label for="cep">CEP</label>
+      <input id="cep" name="cep" type="text">
+      <button type="button">Calcular frete</button>
+    </div>
+    <div class="cupom">
+      <label for="cupom">Cupom de desconto</label>
+      <input id="cupom" name="cupom" type="text">
+      <button id="aplicar" type="button">Aplicar</button>
+    </div>
+    <div class="resumo">
+      <div><span>Subtotal</span><span>R$ 2.480,10</span></div>
+      <div><span>Frete</span><span>R$ 19,90</span></div>
+      <div><span>Total</span><span>R$ 2.500,00</span></div>
+    </div>
+    <button type="submit">Finalizar compra</button>
+  </div>
+</body>
+</html>

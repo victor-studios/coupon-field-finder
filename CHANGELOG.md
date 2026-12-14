@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-12-15
+
+### Added
+
+- `findCouponInput`, `findCouponToggle`, `findApplyButton`, `readTotal` and `inspectCheckout`: read-only finders with keyword coverage for twelve languages.
+- `isDangerousButton`: order, payment, navigation and removal buttons are never returned as the apply button.
+- `tryCodes`: tries a short list of codes in the page's own coupon field and leaves the best one applied. Requires `{ userInitiated: true }`, limits the number of codes (default 10) and pauses between attempts (default 500 ms); supports `onProgress` and `signal`.
+- `setInputValue`, `parsePrice`, `savings`, `isVisible`, `describeField`.
+- A suite of 25 hand-written synthetic checkout fixtures.

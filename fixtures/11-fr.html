@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Boutique Exemple - Panier</title>
+  <meta name="expect-input" content="#promo">
+  <meta name="expect-apply" content="#ok">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="1234.56">
+</head>
+<body>
+  <div class="panier">
+    <h1>Votre panier</h1>
+    <div class="livraison">
+      <input name="cp" type="text" placeholder="Code postal">
+      <input name="ville" type="text" placeholder="Ville">
+    </div>
+    <div class="promo">
+      <label for="promo">Code promo</label>
+      <input id="promo" name="code_promo" type="text">
+      <button id="ok" type="button">Appliquer</button>
+    </div>
+    <ul class="totaux">
+      <li><span>Sous-total</span> <span>1&nbsp;229,66&nbsp;€</span></li>
+      <li><span>Livraison</span> <span>4,90&nbsp;€</span></li>
+      <li><span>Total TTC</span> <span>1&#8239;234,56&nbsp;€</span></li>
+    </ul>
+    <button type="submit">Passer la commande</button>
+  </div>
+</body>
+</html>
