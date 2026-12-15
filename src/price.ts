@@ -10,7 +10,7 @@ export function parsePrice(text: string): number | null {
 
   let num = match[0].replace(/['\u2019 ]/g, "");
   // A minus may sit before the currency symbol: "-$5.00".
-  const negative = /[-\u2212]\s*[^\w\s]{0,3}\s*$/u.test(clean.slice(0, match.index));
+  const negative = isMinus(clean.slice(0, match.index));
 
   const lastDot = num.lastIndexOf(".");
   const lastComma = num.lastIndexOf(",");
@@ -25,6 +25,16 @@ export function parsePrice(text: string): number | null {
   const value = Number(num);
   if (!Number.isFinite(value)) return null;
   return negative && value !== 0 ? -value : value;
+}
+
+/** True when the text before a number ends in a minus sign. "Total - $25.00" has a separator, not a minus. */
+function isMinus(before: string): boolean {
+  const m = /([-\u2212])\s*[^\w\s]{0,3}\s*$/u.exec(before);
+  if (!m) return false;
+  if (m[1] === "\u2212") return true;
+  const at = m.index;
+  const spaced = /\s/.test(before[at - 1] ?? "") && /\s/.test(before[at + 1] ?? "");
+  return !(spaced && /[\p{L}\p{N}%)]$/u.test(before.slice(0, at).trimEnd()));
 }
 
 function pickDecimalSeparator(num: string, lastDot: number, lastComma: number): "." | "," | null {
@@ -46,7 +56,19 @@ const PRICE_TOKEN =
 
 /** The last price in a piece of text: in "Total  $130.00  $125.00" the current total comes last. */
 export function lastPrice(text: string, parse: (text: string) => number | null = parsePrice): number | null {
-  const tokens = text.match(PRICE_TOKEN)?.filter((t) => /\d/.test(t)) ?? [];
+  const tokens: string[] = [];
+  for (const m of text.matchAll(PRICE_TOKEN)) {
+    let token = m[0];
+    // "Total - $25.00": a hyphen spaced on both sides after a word separates, it is not a minus.
+    if (
+      token.startsWith("-") &&
+      /\s/.test(token[1] ?? "") &&
+      /[\p{L}\p{N}%)]\s+$/u.test(text.slice(0, m.index))
+    ) {
+      token = token.slice(1).trimStart();
+    }
+    if (/\d/.test(token)) tokens.push(token);
+  }
   for (let i = tokens.length - 1; i >= 0; i--) {
     const value = parse(tokens[i] ?? "");
     if (value !== null) return value;

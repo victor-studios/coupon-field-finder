@@ -359,6 +359,14 @@ describe("readTotal", () => {
     expect(total("<div><div><div><span>Total</span></div></div><b>$5.00</b></div>")).toBeNull();
   });
 
+  it("does not read a spaced hyphen between a label and the amount as a minus", () => {
+    mount('<div class="row">Order total - $25.00</div>');
+    expect(readTotal(document)).toBe(25);
+    expect(parsePrice("Total - 25,00 €")).toBe(25);
+    expect(parsePrice("Discount: -$5.00")).toBe(-5);
+    expect(parsePrice("-$5.00")).toBe(-5);
+  });
+
   it("uses a custom parser when given", () => {
     mount("<p>Total 12 credits</p>");
     expect(readTotal(document, { parsePrice: (text) => (text.includes("12") ? 1200 : null) })).toBe(1200);
