@@ -359,6 +359,30 @@ describe("readTotal", () => {
     expect(total("<div><div><div><span>Total</span></div></div><b>$5.00</b></div>")).toBeNull();
   });
 
+  it("does not read a spaced hyphen between a label and the amount as a minus", () => {
+    mount('<div class="row">Order total - $25.00</div>');
+    expect(readTotal(document)).toBe(25);
+    expect(parsePrice("Total - 25,00 €")).toBe(25);
+    expect(parsePrice("Discount: -$5.00")).toBe(-5);
+    expect(parsePrice("-$5.00")).toBe(-5);
+  });
+
+  it("reads an en dash before, or a minus after, an amount as negative; ranges are not", () => {
+    expect(parsePrice("\u2013$5.00")).toBe(-5);
+    expect(parsePrice("5.00-")).toBe(-5);
+    expect(parsePrice("12,50\u2212")).toBe(-12.5);
+    expect(parsePrice("Total \u2013 $25.00")).toBe(25);
+    expect(parsePrice("5.00-10.00")).toBe(5);
+    mount('<div class="row">Order total 5.00-</div>');
+    expect(readTotal(document)).toBe(-5);
+  });
+
+  it("savings throws a TypeError unless both arguments are finite numbers", () => {
+    expect(() => savings(Number.NaN, 1)).toThrow(TypeError);
+    expect(() => savings(1, Number.POSITIVE_INFINITY)).toThrow(TypeError);
+    expect(() => savings(null as unknown as number, 1)).toThrow(TypeError);
+  });
+
   it("uses a custom parser when given", () => {
     mount("<p>Total 12 credits</p>");
     expect(readTotal(document, { parsePrice: (text) => (text.includes("12") ? 1200 : null) })).toBe(1200);

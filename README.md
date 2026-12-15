@@ -144,7 +144,7 @@ Behaviour worth knowing:
 
 ### Other
 
-`setInputValue(input, value)` sets a value through the prototype setter and fires `input` and `change`, which is what React, Vue and Angular forms listen for. `parsePrice(text)` and `savings(before, after)` are the small price helpers used internally.
+`setInputValue(input, value)` sets a value through the prototype setter and fires `input` and `change`, which is what React, Vue and Angular forms listen for. `parsePrice(text)` and `savings(before, after)` are the small price helpers used internally. `savings` throws a `TypeError` unless both arguments are finite numbers. A hyphen or en dash with a space on each side after a word (`Total - $25`) is read as a separator, while `-$5`, `–$5` and `5.00-` are negative.
 
 ## How it works
 
