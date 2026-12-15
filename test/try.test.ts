@@ -15,11 +15,11 @@ describe("tryCodes", () => {
 
     expect(outcome.startTotal).toBe(125);
     expect(outcome.results).toEqual([
-      { code: "NOPE", worked: false, savings: 0 },
-      { code: "EXAMPLE25", worked: true, savings: 25 },
-      { code: "EXAMPLE10", worked: true, savings: 12.5 },
+      { code: "NOPE", worked: false, savings: 0, message: "This code is not valid." },
+      { code: "EXAMPLE25", worked: true, savings: 25, message: null },
+      { code: "EXAMPLE10", worked: true, savings: 12.5, message: null },
     ]);
-    expect(outcome.best).toEqual({ code: "EXAMPLE25", worked: true, savings: 25 });
+    expect(outcome.best).toEqual({ code: "EXAMPLE25", worked: true, savings: 25, message: null });
     expect(outcome.finalTotal).toBe(100);
     expect(progress).toEqual(["1/3:NOPE", "2/3:EXAMPLE25", "3/3:EXAMPLE10"]);
     // The best code is applied again at the end because it was not the last one tried.
@@ -47,7 +47,7 @@ describe("tryCodes", () => {
   it("does not count a code that raises the total", async () => {
     mountShop();
     const outcome = await tryCodes(document, ["PRICEY"], fast);
-    expect(outcome.results).toEqual([{ code: "PRICEY", worked: false, savings: 0 }]);
+    expect(outcome.results).toEqual([{ code: "PRICEY", worked: false, savings: 0, message: null }]);
     expect(outcome.best).toBeNull();
   });
 
@@ -98,7 +98,7 @@ describe("tryCodes", () => {
       '<label for="c">Coupon</label><input id="c" name="coupon"><button type="button">Apply</button>';
     const outcome = await tryCodes(document, ["EXAMPLE10"], { ...fast, waitMs: 60 });
     expect(outcome).toEqual({
-      results: [{ code: "EXAMPLE10", worked: false, savings: 0 }],
+      results: [{ code: "EXAMPLE10", worked: false, savings: 0, message: null }],
       best: null,
       startTotal: null,
       finalTotal: null,
@@ -117,6 +117,61 @@ describe("tryCodes", () => {
     });
     expect(outcome.best?.savings).toBe(25);
     expect(seen).toContain("$125.00");
+  });
+});
+
+describe("tryCodes messages", () => {
+  it("captures the message the page shows for a code that failed", async () => {
+    mountShop({ errorMessage: "  This code has expired.\n " });
+    const outcome = await tryCodes(document, ["OLD-CODE"], fast);
+    expect(outcome.results[0]).toMatchObject({ worked: false, message: "This code has expired." });
+  });
+
+  it("reports null for a code that worked", async () => {
+    mountShop();
+    const outcome = await tryCodes(document, ["NOPE", "EXAMPLE10"], fast);
+    expect(outcome.results.map((r) => r.message)).toEqual(["This code is not valid.", null]);
+  });
+
+  it("caps the message at 200 characters", async () => {
+    mountShop({ errorMessage: "x".repeat(500) });
+    const outcome = await tryCodes(document, ["NOPE"], fast);
+    expect(outcome.results[0]?.message).toBe("x".repeat(200));
+  });
+
+  it("reads the message after the field is re-rendered", async () => {
+    mountShop({ rerender: true });
+    const outcome = await tryCodes(document, ["NOPE"], fast);
+    expect(outcome.results[0]?.message).toBe("This code is not valid.");
+  });
+
+  it.each([
+    ['<div role="alert">Minimum spend not reached</div>', "role=alert"],
+    ['<span class="coupon-error">Code expired</span>', "class"],
+    ['<span id="voucher-invalid">Code expired</span>', "id"],
+  ])("recognises a message marked by %s", async (markup) => {
+    document.body.innerHTML = `<div><label for="c">Coupon</label><input id="c" name="coupon"><button type="button">Apply</button>${markup}</div>`;
+    const outcome = await tryCodes(document, ["EXAMPLE10"], { ...fast, waitMs: 30 });
+    expect(outcome.results[0]?.message).toBeTruthy();
+  });
+
+  it("ignores hidden, empty, unrelated and distant elements", async () => {
+    document.body.innerHTML = [
+      '<div class="error">Far away</div>',
+      "<div><div><div><div><div><div>",
+      '<label for="c">Coupon</label><input id="c" name="coupon"><button type="button">Apply</button>',
+      '<p class="error" hidden>Hidden</p><p role="alert"></p><p class="note">Free returns</p>',
+      "</div></div></div></div></div></div>",
+    ].join("");
+    const outcome = await tryCodes(document, ["EXAMPLE10"], { ...fast, waitMs: 30 });
+    expect(outcome.results[0]?.message).toBeNull();
+  });
+
+  it("does not report a wrapper that holds the coupon field as the message", async () => {
+    document.body.innerHTML =
+      '<div class="messages-and-coupon"><label for="c">Coupon</label><input id="c" name="coupon"><button type="button">Apply</button></div>';
+    const outcome = await tryCodes(document, ["EXAMPLE10"], { ...fast, waitMs: 30 });
+    expect(outcome.results[0]?.message).toBeNull();
   });
 });
 
