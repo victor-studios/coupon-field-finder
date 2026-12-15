@@ -151,7 +151,10 @@ export async function tryCodes(
     const before = readTotal(doc, options) ?? startTotal;
     input = apply(doc, input, code);
     const after = await waitForTotal(doc, before, waitMs, options);
-    const saved = startTotal !== null && after !== null ? savings(startTotal, after) : 0;
+    const saved =
+      startTotal !== null && after !== null && Number.isFinite(startTotal) && Number.isFinite(after)
+        ? savings(startTotal, after)
+        : 0;
     const result: TryResult = { code, worked: saved > 0, savings: saved };
     results.push(result);
     options.onProgress?.(results.length, list.length, result);
