@@ -1,5 +1,7 @@
 # coupon-field-finder
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/victor-studios/coupon-field-finder/badge)](https://scorecard.dev/viewer/?uri=github.com/victor-studios/coupon-field-finder)
+
 Find the coupon box, the Apply button and the order total on a checkout page **without per-store selectors**, in thirteen languages. Optionally try a short list of codes the shopper asked you to try, and leave the best one applied.
 
 > **Status: private preview.** This repository is not published to npm and `package.json` is marked `"private": true`. Read [Rules of use](#rules-of-use) before building on it.
@@ -182,4 +184,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY
 
 [MIT](LICENSE) © Victor Studios
 
-Built by [Victor Studios](https://github.com/victor-studios). The engine behind the [YepCodes](https://yepcodes.com) extension.
+Built by [Victor Studios](https://github.com/victor-studios). Documentation: [victor-studios.github.io/open-source](https://victor-studios.github.io/open-source/packages/coupon-field-finder).
