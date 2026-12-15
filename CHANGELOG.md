@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- `findCouponInput`, `findCouponToggle` and `findApplyButton` search open shadow roots. The apply-button search walks up from a shadow root to its host. Closed shadow roots are skipped.
+- Finnish keyword coverage and a synthetic Finnish fixture.
+- `tryCodes` results have a `message` field with the text of a visible error or status message near the coupon field, or `null`.
+
 ### Fixed
 
 - `readTotal` and `parsePrice` no longer return a negative total for a row such as `Order total - $25.00` (a spaced hyphen is a separator, not a minus sign).

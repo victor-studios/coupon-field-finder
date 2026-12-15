@@ -1,6 +1,6 @@
 # coupon-field-finder
 
-Find the coupon box, the Apply button and the order total on a checkout page **without per-store selectors**, in twelve languages. Optionally try a short list of codes the shopper asked you to try, and leave the best one applied.
+Find the coupon box, the Apply button and the order total on a checkout page **without per-store selectors**, in thirteen languages. Optionally try a short list of codes the shopper asked you to try, and leave the best one applied.
 
 > **Status: private preview.** This repository is not published to npm and `package.json` is marked `"private": true`. Read [Rules of use](#rules-of-use) before building on it.
 
@@ -11,7 +11,7 @@ Find the coupon box, the Apply button and the order total on a checkout page **w
 - `tryCodes` types each code into the page's own field, reads the total, and keeps the best.
 - TypeScript, ESM, zero runtime dependencies, standard DOM APIs only.
 
-Languages with keyword coverage: English, German, French, Spanish, Portuguese, Italian, Dutch, Swedish, Danish, Norwegian, Polish, Turkish.
+Languages with keyword coverage: English, German, French, Spanish, Portuguese, Italian, Dutch, Swedish, Danish, Norwegian, Finnish, Polish, Turkish.
 
 ## Rules of use
 
@@ -141,6 +141,7 @@ Behaviour worth knowing:
 - A code "worked" only if the total ended **below** the starting total.
 - If the best code was not the last one tried, it is applied once more at the end. If no code worked, the field is cleared.
 - It throws `NoCouponFieldError` when no coupon field is found, even after clicking the toggle.
+- Each result has a `message`: the text of a visible message near the coupon field after that attempt ("This code has expired", "Minimum spend not reached"), trimmed and capped at 200 characters, or `null`. It looks within the same five ancestors as the apply-button search for an element with `role="alert"` or `aria-live`, or whose class or id contains `error`, `invalid` or `message`. It only reads the page. The text is whatever the shop shows, so it can be a confirmation as well as a reason for failure.
 
 ### Other
 
@@ -158,12 +159,12 @@ The keyword tables are in [`src/keywords.ts`](src/keywords.ts).
 
 ## The fixture suite
 
-[`fixtures/`](fixtures) holds 25 **synthetic** checkout pages, each written by hand for this project. None is copied from, or meant to imitate, a real shop; shop names in them are made up. Every fixture declares what should be found in `<meta name="expect-...">` tags, and `test/fixtures.test.ts` checks each one. Do not add saved or scraped pages from real shops: see [CONTRIBUTING.md](CONTRIBUTING.md).
+[`fixtures/`](fixtures) holds 26 **synthetic** checkout pages, each written by hand for this project. None is copied from, or meant to imitate, a real shop; shop names in them are made up. Every fixture declares what should be found in `<meta name="expect-...">` tags, and `test/fixtures.test.ts` checks each one. Do not add saved or scraped pages from real shops: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Limits
 
 - **Heuristics miss things.** Unusual wording, image-only buttons without labels, and languages not listed above will not be found. `null` is a normal answer.
-- **No iframes and no shadow DOM.** Fields inside a cross-origin payment iframe cannot be reached from the page, by design of the browser. Open shadow roots are not searched yet.
+- **No iframes and no closed shadow roots.** Fields inside a cross-origin payment iframe cannot be reached from the page, by design of the browser. The coupon field, the toggle and the apply button are also found inside **open** shadow roots (searched after the rest of the page, recursively), but closed shadow roots cannot be reached and are skipped. `readTotal` does not search shadow roots.
 - **Visibility is approximate.** It checks `hidden`, `display`, `visibility` and closed `<details>`, not layout. An off-screen honeypot field with a coupon-like name could be picked.
 - **Totals are read from text.** A total drawn in an image or canvas, or split across oddly nested elements, will not be read. The built-in price parser treats a single separator followed by three digits as a thousands separator.
 - **One document.** Multi-step checkouts where the coupon box is on a different step need you to call the finders again on that step.

@@ -50,6 +50,8 @@ export interface ShopOptions {
   insideOrderForm?: boolean;
   /** Leave out the Apply button; the shop listens for Enter instead. */
   enterOnly?: boolean;
+  /** The message the shop shows under the field for an unknown code. */
+  errorMessage?: string;
 }
 
 export interface Shop {
@@ -62,7 +64,8 @@ export interface Shop {
 
 /**
  * A tiny fake shop. EXAMPLE10 takes 10% off, EXAMPLE25 takes 25 off,
- * PRICEY adds a 5 surcharge, anything else changes nothing. Total starts at $125.00.
+ * PRICEY adds a 5 surcharge, anything else changes nothing and shows an error
+ * message under the field. Total starts at $125.00.
  */
 export function mountShop(options: ShopOptions = {}): Shop {
   const {
@@ -71,6 +74,7 @@ export function mountShop(options: ShopOptions = {}): Shop {
     latencyMs = 30,
     insideOrderForm = false,
     enterOnly = false,
+    errorMessage = "This code is not valid.",
   } = options;
   const applyButton = enterOnly ? "" : '<button id="apply" type="button">Apply</button>';
   const couponBox = [
@@ -78,6 +82,7 @@ export function mountShop(options: ShopOptions = {}): Shop {
     '<label for="pc">Promo code</label>',
     '<input id="pc" name="promoCode" type="text">',
     applyButton,
+    '<p id="promo-message" class="promo-message" aria-live="polite"></p>',
     "</div>",
   ].join("");
   document.body.innerHTML = [
@@ -103,12 +108,13 @@ export function mountShop(options: ShopOptions = {}): Shop {
   };
   const total = document.getElementById("total") as HTMLElement;
   const box = document.getElementById("promo") as HTMLElement;
+  const message = document.getElementById("promo-message") as HTMLElement;
 
-  const priceFor = (code: string): number => {
+  const priceFor = (code: string): number | null => {
     if (code === "EXAMPLE10") return 112.5;
     if (code === "EXAMPLE25") return 100;
     if (code === "PRICEY") return 130;
-    return 125;
+    return null;
   };
   const wireEnter = (): void => {
     shop.input().addEventListener("keydown", (event) => {
@@ -119,7 +125,9 @@ export function mountShop(options: ShopOptions = {}): Shop {
     const code = shop.input().value;
     shop.submitted.push(code);
     setTimeout(() => {
-      total.textContent = `$${priceFor(code).toFixed(2)}`;
+      const price = priceFor(code);
+      total.textContent = `$${(price ?? 125).toFixed(2)}`;
+      message.textContent = price === null ? errorMessage : "";
       if (rerender) {
         const fresh = shop.input().cloneNode(true) as HTMLInputElement;
         fresh.value = code;

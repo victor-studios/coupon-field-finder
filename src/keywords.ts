@@ -27,6 +27,7 @@ const COUPON_WORDS: Record<string, readonly string[]> = {
   sv: ["rabattkod", "kampanjkod"],
   da: ["rabatkode"],
   no: ["rabattkode"],
+  fi: ["alennuskoodi", "kampanjakoodi", "lahjakortti"],
   pl: ["rabat", "kupon"],
   tr: ["indirim", "kupon"],
 };
@@ -56,6 +57,19 @@ const OTHER_FIELD_WORDS: Record<string, readonly string[]> = {
   pt: ["\\bcep\\b", "telefone", "pesquisa", "\\bnome\\b", "endereço", "cidade", "senha"],
   it: ["\\bcap\\b", "telefono", "\\bcerca\\b", "indirizzo", "città"],
   nl: ["telefoon", "zoeken", "\\bnaam\\b", "\\badres\\b", "\\bstad\\b", "wachtwoord"],
+  fi: [
+    "postinumero",
+    "postitoimipaikka",
+    "paikkakunta",
+    "kaupunki",
+    "sähköposti",
+    "puhelin",
+    "osoite",
+    "etunimi",
+    "sukunimi",
+    "salasana",
+    "\\bhae\\b",
+  ],
 };
 
 /** Text of the link or button that reveals a collapsed coupon box. */
@@ -76,6 +90,7 @@ const TOGGLE_PHRASES: Record<string, readonly string[]> = {
   sv: ["rabattkod", "kampanjkod"],
   da: ["rabatkode"],
   no: ["rabattkode"],
+  fi: ["alennuskoodi", "kampanjakoodi", "kuponkikoodi", "lahjakortti"],
   pl: ["kod rabatowy", "kupon"],
   tr: ["indirim kodu", "kupon kodu"],
 };
@@ -92,6 +107,7 @@ const APPLY_WORDS: Record<string, readonly string[]> = {
   sv: ["använd", "lägg till", "lös in"],
   da: ["anvend", "tilføj", "indløs"],
   no: ["bruk", "legg til", "løs inn"],
+  fi: ["käytä", "ota käyttöön", "lunasta", "lisää"],
   pl: ["zastosuj", "użyj", "dodaj", "aktywuj"],
   tr: ["uygula", "kullan", "ekle"],
 };
@@ -147,6 +163,7 @@ const DANGER_PHRASES: Record<string, readonly string[]> = {
   sv: ["köp", "betala", "slutför", "fortsätt", "lägg i varukorg", "ta bort"],
   da: ["køb", "betal", "gennemfør", "fortsæt", "læg i kurv", "fjern"],
   no: ["kjøp", "betal", "fullfør", "fortsett", "legg i handlekurv", "fjern"],
+  fi: ["tilaus", "maksa", "\\bosta", "kassa", "jatka", "lisää ostoskoriin", "poista"],
   pl: ["kupuj", "kup\\b", "zamawiam", "zamów", "zapłać", "dalej", "dodaj do koszyka", "usuń"],
   tr: ["satın al", "öde", "siparişi", "devam", "sepete ekle", "kaldır"],
 };
@@ -163,6 +180,7 @@ const TOTAL_LABELS: Record<string, readonly string[]> = {
   sv: ["totalt\\b", "summa\\b", "att betala"],
   da: ["i alt\\b", "samlet pris"],
   no: ["totalt\\b", "sum\\b", "å betale"],
+  fi: ["yhteensä", "(arvioitu\\s+)?kokonaishinta"],
   pl: ["razem\\b", "suma\\b", "łącznie", "do zapłaty"],
   tr: ["genel toplam", "toplam\\b"],
 };

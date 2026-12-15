@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Synthetic fixture, written by hand for this test suite. It is not copied from, and does not imitate, any real shop. -->
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <title>Esimerkkikauppa - Kassa</title>
+  <meta name="expect-input" content="#alennuskoodi">
+  <meta name="expect-apply" content="#kayta">
+  <meta name="expect-toggle" content="none">
+  <meta name="expect-total" content="54.9">
+</head>
+<body>
+  <form id="tilaus" action="/tilaus" method="post">
+    <fieldset>
+      <legend>Toimitus</legend>
+      <label for="postinumero">Postinumero</label>
+      <input id="postinumero" name="postinumero" type="text" class="coupon-area">
+      <label for="kaupunki">Postitoimipaikka</label>
+      <input id="kaupunki" name="postitoimipaikka" type="text">
+    </fieldset>
+    <fieldset>
+      <div class="alennus">
+        <label for="alennuskoodi">Alennuskoodi tai lahjakortti</label>
+        <input id="alennuskoodi" name="alennuskoodi" type="text">
+        <button id="kayta" type="button">Käytä</button>
+      </div>
+    </fieldset>
+    <div class="yhteenveto">
+      <p><span>Välisumma</span> <span>49,00 €</span></p>
+      <p><span>Toimitus</span> <span>5,90 €</span></p>
+      <p><span>Yhteensä</span> <span>54,90 €</span></p>
+    </div>
+    <button id="laheta" type="submit">Lähetä tilaus</button>
+  </form>
+</body>
+</html>

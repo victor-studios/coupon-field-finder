@@ -56,6 +56,11 @@ describe("findCouponInput", () => {
     ["Rabattkod", "sv"],
     ["Rabatkode", "da"],
     ["Rabattkode", "no"],
+    ["Alennuskoodi", "fi"],
+    ["Alennuskoodi tai lahjakortti", "fi"],
+    ["Kampanjakoodi", "fi"],
+    ["Lahjakortti", "fi"],
+    ["Kupongin koodi", "fi"],
     ["Kod rabatowy", "pl"],
     ["indirim kodu", "tr"],
   ])("recognises the label %s (%s)", (label) => {
@@ -71,6 +76,8 @@ describe("findCouponInput", () => {
     '<input name="card_number" title="Card number (no coupon needed)">',
     '<input name="gift_message" placeholder="Gift message">',
     '<input name="plz" placeholder="PLZ für Gutschein">',
+    '<input name="postinumero" class="coupon-area">',
+    '<input name="email" aria-label="Sähköposti (alennuskoodit)">',
     '<input name="shipping_city" placeholder="City (discount zones)">',
     '<input name="password" placeholder="Password for your discount account">',
     '<input type="email" name="coupon">',
@@ -123,6 +130,9 @@ describe("findCouponToggle", () => {
     "<button>Kortingscode toevoegen</button>",
     "<button>Har du en rabattkod?</button>",
     "<button>Masz kod rabatowy?</button>",
+    "<button>Onko sinulla kuponki?</button>",
+    '<a href="#">Paina tästä ja kirjoita kuponkikoodi</a>',
+    "<button>Alennuskoodi tai lahjakortti</button>",
   ])("finds %s", (html) => {
     mount(html);
     expect(findCouponToggle(document)).not.toBeNull();
@@ -180,6 +190,10 @@ describe("findApplyButton", () => {
     "Bruk",
     "Zastosuj",
     "Uygula",
+    "Käytä",
+    "Käytä kuponki",
+    "Ota käyttöön",
+    "Lunasta",
   ])("recognises %s", (text) => {
     expect(apply(`<div><input id="c"><button id="b">${text}</button></div>`)).toBe("b");
   });
@@ -267,18 +281,38 @@ describe("findApplyButton", () => {
     "Dodaj do koszyka",
     "Siparişi tamamla",
     "Sepete ekle",
+    "Lähetä tilaus",
+    "Tee tilaus",
+    "Maksa",
+    "Maksa tilaus",
+    "Osta heti",
+    "Kassa",
+    "Siirry kassalle",
+    "Jatka",
+    "Jatka ostoksia",
+    "Lisää ostoskoriin",
+    "Poista",
   ])("never returns a button that says %s", (text) => {
     expect(isDangerousButton(button(text))).toBe(true);
     expect(apply(`<form><input id="c"><button id="b">${text}</button></form>`)).toBeNull();
     expect(apply(`<div><input id="c"><button id="b">${text}</button></div>`)).toBeNull();
   });
 
-  it.each(["Apply", "Apply coupon", "Redeem", "Use code", "Add", "OK", "Einlösen", "Appliquer", "Zastosuj"])(
-    "does not treat %s as dangerous",
-    (text) => {
-      expect(isDangerousButton(button(text))).toBe(false);
-    },
-  );
+  it.each([
+    "Apply",
+    "Apply coupon",
+    "Redeem",
+    "Use code",
+    "Add",
+    "OK",
+    "Einlösen",
+    "Appliquer",
+    "Zastosuj",
+    "Käytä",
+    "Lunasta",
+  ])("does not treat %s as dangerous", (text) => {
+    expect(isDangerousButton(button(text))).toBe(false);
+  });
 
   it("skips disabled and hidden buttons", () => {
     expect(
@@ -322,6 +356,8 @@ describe("readTotal", () => {
     ["<div><span>Do zapłaty</span><span>199,00 zł</span></div>", 199],
     ["<div><span>Łącznie</span><span>199,00 zł</span></div>", 199],
     ["<div><span>Genel toplam</span><span>199,00 TL</span></div>", 199],
+    ["<div><span>Yhteensä</span><span>54,90 €</span></div>", 54.9],
+    ["<div><span>Arvioitu kokonaishinta</span><span>54,90 €</span></div>", 54.9],
     ['<div><span>Sum</span><span id="order-total">$7.00</span></div>', 7],
     ['<div class="cart-total">$8.00</div>', 8],
     ['<div data-testid="grandTotal">$9.00</div>', 9],
@@ -334,6 +370,7 @@ describe("readTotal", () => {
     "<p>Zwischensumme 120,00 €</p>",
     "<p>Sous-total 120,00 €</p>",
     "<p>Subtotaal € 120,00</p>",
+    "<p>Välisumma 49,00 €</p>",
     "<p>Total savings $20.00</p>",
     "<p>Total discount -$20.00</p>",
     "<p>Total items: 3</p>",
@@ -442,5 +479,104 @@ describe("helpers", () => {
     expect(parsePrice("Free")).toBeNull();
     expect(savings(100, 79.99)).toBe(20.01);
     expect(savings(50, 60)).toBe(0);
+  });
+});
+
+describe("shadow DOM", () => {
+  // Built in the test: a custom element that renders its markup into a shadow root.
+  const define = (name: string, mode: ShadowRootMode, html: string): void => {
+    if (customElements.get(name)) return;
+    customElements.define(
+      name,
+      class extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode }).innerHTML = html;
+        }
+      },
+    );
+  };
+  define(
+    "example-coupon-box",
+    "open",
+    '<label for="sc">Promo code</label><input id="sc"><button id="sb" type="button">Apply</button>',
+  );
+  define(
+    "example-closed-box",
+    "closed",
+    '<label for="cc">Promo code</label><input id="cc"><button id="cb" type="button">Apply</button>',
+  );
+  define("example-input-only", "open", '<input id="lone" aria-label="Discount code">');
+  define("example-outer", "open", "<div><example-coupon-box></example-coupon-box></div>");
+  define("example-toggle", "open", '<button id="st" type="button">Have a promo code?</button>');
+  define("example-order-button", "open", '<button id="so" type="submit">Place order</button>');
+  define("example-hidden-box", "open", '<input id="hc" name="coupon">');
+
+  const shadowOf = (selector: string): ShadowRoot => {
+    const root = document.querySelector(selector)?.shadowRoot;
+    if (!root) throw new Error(`no open shadow root on ${selector}`);
+    return root;
+  };
+
+  it("finds the coupon field and its apply button inside an open shadow root", () => {
+    mount('<p>Total $20.00</p><example-coupon-box id="box"></example-coupon-box>');
+    const field = findCouponInput(document);
+    expect(field).toBe(shadowOf("#box").getElementById("sc"));
+    expect(field ? findApplyButton(field)?.id : null).toBe("sb");
+    expect(inspectCheckout(document)).toMatchObject({ toggle: null, total: 20 });
+  });
+
+  it("reads labels from the field's own shadow root", () => {
+    mount("<example-coupon-box></example-coupon-box>");
+    const field = findCouponInput(document);
+    expect(field ? describeField(field) : "").toContain("Promo code");
+  });
+
+  it("searches shadow roots nested inside shadow roots", () => {
+    mount('<example-outer id="outer"></example-outer>');
+    const inner = shadowOf("#outer").querySelector("example-coupon-box")?.shadowRoot;
+    expect(findCouponInput(document)).toBe(inner?.getElementById("sc"));
+  });
+
+  it("walks up from a shadow root to its host to find the apply button", () => {
+    mount('<div><example-input-only></example-input-only><button id="b">Apply</button></div>');
+    const field = findCouponInput(document);
+    expect(field?.id).toBe("lone");
+    expect(field ? findApplyButton(field)?.id : null).toBe("b");
+  });
+
+  it("finds an apply button inside a shadow root next to a light-DOM field", () => {
+    define("example-apply", "open", '<button id="sa" type="button">Apply</button>');
+    mount('<div><input id="c" name="coupon"><example-apply></example-apply></div>');
+    const field = document.getElementById("c") as HTMLInputElement;
+    expect(findApplyButton(field)?.id).toBe("sa");
+  });
+
+  it("still refuses a dangerous button inside a shadow root", () => {
+    mount('<form><input id="c" name="coupon"><example-order-button></example-order-button></form>');
+    const field = document.getElementById("c") as HTMLInputElement;
+    expect(findApplyButton(field)).toBeNull();
+  });
+
+  it("finds a toggle inside an open shadow root", () => {
+    mount("<example-toggle></example-toggle>");
+    expect(findCouponToggle(document)?.id).toBe("st");
+  });
+
+  it("prefers a light-DOM field over one in a shadow root", () => {
+    mount('<example-coupon-box></example-coupon-box><input id="light" name="coupon">');
+    expect(findCouponInput(document)?.id).toBe("light");
+  });
+
+  it("treats a field as hidden when its shadow host is hidden", () => {
+    mount("<div hidden><example-hidden-box></example-hidden-box></div>");
+    expect(findCouponInput(document)).toBeNull();
+  });
+
+  it("skips closed shadow roots without throwing", () => {
+    mount("<example-closed-box></example-closed-box>");
+    expect(() => inspectCheckout(document)).not.toThrow();
+    expect(findCouponInput(document)).toBeNull();
+    expect(findCouponToggle(document)).toBeNull();
   });
 });

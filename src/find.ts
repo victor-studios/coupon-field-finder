@@ -1,4 +1,4 @@
-import { buttonText, describeField, isVisible } from "./dom.js";
+import { buttonText, describeField, isVisible, parentOrHost, queryAllDeep } from "./dom.js";
 import {
   APPLY_TEXT,
   COUPON_HINT,
@@ -19,10 +19,11 @@ const TOGGLE_SELECTOR = "button, a, summary, [role=button], label";
 /**
  * The coupon / promo-code text field, or null. Email, postcode, card, phone,
  * search, name and address fields are skipped even when a coupon word is nearby,
- * as are hidden, disabled and read-only fields.
+ * as are hidden, disabled and read-only fields. Open shadow roots are searched
+ * after the rest of the document.
  */
 export function findCouponInput(doc: Document): HTMLInputElement | null {
-  for (const input of doc.querySelectorAll<HTMLInputElement>("input")) {
+  for (const input of queryAllDeep<HTMLInputElement>(doc, "input")) {
     const type = (input.getAttribute("type") ?? "").toLowerCase();
     if (!TEXT_INPUT_TYPES.has(type) || input.disabled || input.readOnly) continue;
     const description = describeField(input);
@@ -37,7 +38,7 @@ export function findCouponInput(doc: Document): HTMLInputElement | null {
 
 /** The "Have a promo code?" link or button that reveals the coupon box when it is collapsed, or null. */
 export function findCouponToggle(doc: Document): HTMLElement | null {
-  for (const el of doc.querySelectorAll<HTMLElement>(TOGGLE_SELECTOR)) {
+  for (const el of queryAllDeep<HTMLElement>(doc, TOGGLE_SELECTOR)) {
     const text = buttonText(el);
     // A toggle is a short phrase; a paragraph that mentions promo codes is not one.
     if (text.length === 0 || text.length > 80 || !TOGGLE_TEXT.test(text)) continue;
@@ -48,7 +49,8 @@ export function findCouponToggle(doc: Document): HTMLElement | null {
     // A <label> that only names a visible field is not a toggle either.
     if (el.tagName === "LABEL") {
       const forId = el.getAttribute("for");
-      const target = forId ? doc.getElementById(forId) : el.querySelector("input");
+      const root = el.getRootNode() as Document | ShadowRoot;
+      const target = forId ? (root.getElementById?.(forId) ?? null) : el.querySelector("input");
       if (isShown(target)) continue;
     }
     if (isVisible(el)) return el;
@@ -71,12 +73,13 @@ export function isDangerousButton(el: Element): boolean {
 /**
  * The button that applies the code typed into `input`, or null. Looks at the
  * nearest buttons first and never returns a "Place order" / "Pay" button, even
- * when the coupon field sits inside the main checkout form.
+ * when the coupon field sits inside the main checkout form. The walk up crosses
+ * from a shadow root to its host, and buttons inside open shadow roots count.
  */
 export function findApplyButton(input: HTMLInputElement): HTMLElement | null {
-  let scope: Element | null = input.parentElement;
-  for (let depth = 0; scope && depth < 5; depth++, scope = scope.parentElement) {
-    const buttons = [...scope.querySelectorAll<HTMLElement>(BUTTON_SELECTOR)].filter(
+  let scope: Element | null = parentOrHost(input);
+  for (let depth = 0; scope && depth < 5; depth++, scope = parentOrHost(scope)) {
+    const buttons = [...queryAllDeep<HTMLElement>(scope, BUTTON_SELECTOR)].filter(
       (b) => !isDangerousButton(b) && !(b as HTMLButtonElement).disabled && isVisible(b),
     );
     const byText = buttons.find((b) => APPLY_TEXT.test(buttonText(b)));

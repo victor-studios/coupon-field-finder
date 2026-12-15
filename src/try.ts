@@ -1,4 +1,4 @@
-import { sleep } from "./dom.js";
+import { isVisible, parentOrHost, queryAllDeep, sleep, textOf } from "./dom.js";
 import {
   findApplyButton,
   findCouponInput,
@@ -25,6 +25,13 @@ export interface TryResult {
   worked: boolean;
   /** Starting total minus the total with this code, never negative. */
   savings: number;
+  /**
+   * The text of a visible message near the coupon field after this attempt
+   * ("This code has expired", "Minimum spend not reached"), at most 200
+   * characters, or null when there is none. It is whatever the page shows, so
+   * it can also be a confirmation.
+   */
+  message?: string | null;
 }
 
 export interface TryCodesOptions extends ReadTotalOptions {
@@ -84,6 +91,33 @@ async function waitForTotal(
     last = now;
   }
   return last;
+}
+
+const MESSAGE_SELECTOR = "[role=alert], [aria-live], [class], [id]";
+const MESSAGE_NAME = /error|invalid|message/i;
+const MAX_MESSAGE_LENGTH = 200;
+
+/**
+ * The text of a visible message near the coupon field: an element with
+ * `role="alert"` or `aria-live`, or whose class or id contains "error",
+ * "invalid" or "message", within the five ancestors `findApplyButton` searches.
+ * Read-only.
+ */
+function readMessage(input: HTMLInputElement): string | null {
+  let scope: Element | null = parentOrHost(input);
+  for (let depth = 0; scope && depth < 5; depth++, scope = parentOrHost(scope)) {
+    for (const el of queryAllDeep(scope, MESSAGE_SELECTOR)) {
+      const named =
+        el.getAttribute("role") === "alert" ||
+        el.hasAttribute("aria-live") ||
+        MESSAGE_NAME.test(`${el.getAttribute("class") ?? ""} ${el.id}`);
+      // A wrapper around the whole coupon box is not a message.
+      if (!named || el.contains(input)) continue;
+      const text = textOf(el);
+      if (text && isVisible(el)) return text.slice(0, MAX_MESSAGE_LENGTH);
+    }
+  }
+  return null;
 }
 
 function apply(doc: Document, fallback: HTMLInputElement, code: string): HTMLInputElement {
@@ -155,7 +189,12 @@ export async function tryCodes(
       startTotal !== null && after !== null && Number.isFinite(startTotal) && Number.isFinite(after)
         ? savings(startTotal, after)
         : 0;
-    const result: TryResult = { code, worked: saved > 0, savings: saved };
+    const result: TryResult = {
+      code,
+      worked: saved > 0,
+      savings: saved,
+      message: readMessage(findCouponInput(doc) ?? input),
+    };
     results.push(result);
     options.onProgress?.(results.length, list.length, result);
   }
