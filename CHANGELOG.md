@@ -7,6 +7,11 @@ All notable changes to this project are documented here. The format follows [Kee
 ### Fixed
 
 - `readTotal` and `parsePrice` no longer return a negative total for a row such as `Order total - $25.00` (a spaced hyphen is a separator, not a minus sign).
+- `parsePrice` and `readTotal` read an en dash before an amount (`–$5`) and a minus that closes it (`5.00-`) as negative; ranges are not.
+
+### Changed
+
+- `savings()` throws a `TypeError` unless both arguments are finite numbers; it used to return `NaN` or `Infinity`.
 
 ## [0.1.0] - 2026-12-15
 

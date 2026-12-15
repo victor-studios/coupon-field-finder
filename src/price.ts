@@ -10,7 +10,10 @@ export function parsePrice(text: string): number | null {
 
   let num = match[0].replace(/['\u2019 ]/g, "");
   // A minus may sit before the currency symbol: "-$5.00".
-  const negative = isMinus(clean.slice(0, match.index));
+  // "5.00-" and "12,50\u2212": a minus that closes the amount, with nothing after it.
+  const negative =
+    isMinus(clean.slice(0, match.index)) ||
+    /^[-\u2212]\s*[^\w\s]{0,3}\s*$/u.test(clean.slice((match.index ?? 0) + match[0].length));
 
   const lastDot = num.lastIndexOf(".");
   const lastComma = num.lastIndexOf(",");
@@ -29,7 +32,7 @@ export function parsePrice(text: string): number | null {
 
 /** True when the text before a number ends in a minus sign. "Total - $25.00" has a separator, not a minus. */
 function isMinus(before: string): boolean {
-  const m = /([-\u2212])\s*[^\w\s]{0,3}\s*$/u.exec(before);
+  const m = /([-\u2212\u2013])\s*[^\w\s]{0,3}\s*$/u.exec(before);
   if (!m) return false;
   if (m[1] === "\u2212") return true;
   const at = m.index;
@@ -52,7 +55,7 @@ function pickDecimalSeparator(num: string, lastDot: number, lastComma: number): 
 
 /** Tokens in a row of text that look like prices, in order. */
 const PRICE_TOKEN =
-  /[-\u2212]?\s*(?:[$£€¥₹₩₺₽]|R\$|AED|SAR|CHF|kr|zł)?\s*\d[\d.,'\u2019\u00a0\u202f ]*\d?(?:\s*(?:[$£€¥₹₺₽]|kr|zł|TL|AED|SAR|CHF))?/g;
+  /[-\u2212\u2013]?\s*(?:[$£€¥₹₩₺₽]|R\$|AED|SAR|CHF|kr|zł)?\s*\d[\d.,'\u2019\u00a0\u202f ]*\d?(?:\s*(?:[$£€¥₹₺₽]|kr|zł|TL|AED|SAR|CHF))?(?:[-\u2212](?!\w))?/g;
 
 /** The last price in a piece of text: in "Total  $130.00  $125.00" the current total comes last. */
 export function lastPrice(text: string, parse: (text: string) => number | null = parsePrice): number | null {
@@ -78,5 +81,13 @@ export function lastPrice(text: string, parse: (text: string) => number | null =
 
 /** Discount between two totals, rounded to cents. Never negative. */
 export function savings(before: number, after: number): number {
+  if (
+    typeof before !== "number" ||
+    typeof after !== "number" ||
+    !Number.isFinite(before) ||
+    !Number.isFinite(after)
+  ) {
+    throw new TypeError("savings(before, after) needs two finite numbers");
+  }
   return Math.max(0, Math.round((before - after) * 100) / 100);
 }
