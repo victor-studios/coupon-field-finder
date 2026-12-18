@@ -4,7 +4,10 @@
   "private": true,
   "description": "Find the coupon box, the Apply button and the order total on a checkout page without per-store selectors, in many languages.",
   "license": "MIT",
-  "author": "Victor Studios (https://github.com/victor-studios)",
+  "author": {
+    "name": "Salman Ali (Victor)",
+    "url": "https://vstd.si/salman-ali"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/victor-studios/coupon-field-finder.git"
