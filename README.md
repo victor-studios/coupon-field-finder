@@ -1,5 +1,7 @@
 # coupon-field-finder
 
+[![CI](https://github.com/victor-studios/coupon-field-finder/actions/workflows/ci.yml/badge.svg)](https://github.com/victor-studios/coupon-field-finder/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/victor-studios/coupon-field-finder/badge)](https://scorecard.dev/viewer/?uri=github.com/victor-studios/coupon-field-finder)
 
 Find the coupon box, the Apply button and the order total on a checkout page **without per-store selectors**, in thirteen languages. Optionally try a short list of codes the shopper asked you to try, and leave the best one applied.
@@ -175,6 +177,10 @@ The keyword tables are in [`src/keywords.ts`](src/keywords.ts).
 ## How it compares
 
 We could not find another open-source library that does this. Shopping extensions such as Honey, Karma, Capital One Shopping and Rakuten include coupon-field detection, but their implementations are closed, so we cannot compare accuracy or say how they work. They are maintained by dedicated teams and tested on far more shops than this library has been; assume they find the field in more places.
+
+## Related
+
+[parse-price](https://github.com/victor-studios/parse-price) (parse prices in any locale); [affiliate-stand-down](https://github.com/victor-studios/affiliate-stand-down) (detect affiliate referrals in a browser extension).
 
 ## Contributing
 
